@@ -65,4 +65,103 @@ let L='en';try{L=localStorage.getItem('lang')||'en'}catch(e){}
 const node=n=>{if(n.nodeValue!==n._ar)n._en=n.nodeValue;const v=L==='ar'?look(n._en):n._en;n._ar=L==='ar'?v:null;if(n.nodeValue!==v)n.nodeValue=v},walk=r=>{if(r.nodeType===3){if(!r.parentNode.closest('script,style,#lang'))node(r);return}if(r.nodeType!==1||r.matches('script,style'))return;if(r.placeholder){r._ph??=r.placeholder;r.placeholder=L==='ar'?look(r._ph):r._ph}r.childNodes.forEach(walk)};
 const apply=()=>{const h=document.documentElement;h.lang=L;h.dir=L==='ar'?'rtl':'ltr';$('lang').textContent=L==='ar'?'EN':'AR';walk(document.body)};
 new MutationObserver(m=>m.forEach(x=>x.type==='characterData'?walk(x.target):x.addedNodes.forEach(walk))).observe(document.body,{childList:true,subtree:true,characterData:true});
-$('lang').onclick=()=>{L=L==='ar'?'en':'ar';try{localStorage.setItem('lang',L)}catch(e){}apply()};apply()}</script><script>{const t=$('htabs');t.onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x of t.children){const on=x===b;x.setAttribute('aria-selected',on);$(x.dataset.t).hidden=!on}}}</script></body></html>
+$('lang').onclick=()=>{L=L==='ar'?'en':'ar';try{localStorage.setItem('lang',L)}catch(e){}apply()};apply()}</script><script>{const t=$('htabs');t.onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x of t.children){const on=x===b;x.setAttribute('aria-selected',on);$(x.dataset.t).hidden=!on}}}</script>
+<script>
+(function(){
+  const root = document.documentElement;
+  const loved = document.getElementById('loved');
+  const fresh = document.getElementById('new');
+  const tabs = document.getElementById('htabs');
+
+  function updateStickerEnd(){
+    const activePanel = fresh && !fresh.hidden ? fresh : loved;
+    if(!activePanel) return;
+    const end = activePanel.getBoundingClientRect().bottom + window.scrollY;
+    root.style.setProperty('--sticker-end', Math.ceil(end) + 'px');
+  }
+
+  function updateAfterLayout(){
+    requestAnimationFrame(() => requestAnimationFrame(updateStickerEnd));
+  }
+
+  window.addEventListener('load', updateAfterLayout, {once:true});
+  window.addEventListener('resize', updateAfterLayout, {passive:true});
+  window.addEventListener('orientationchange', updateAfterLayout, {passive:true});
+
+  if(tabs){
+    tabs.addEventListener('click', updateAfterLayout);
+  }
+
+  if(window.ResizeObserver){
+    const observer = new ResizeObserver(updateAfterLayout);
+    if(loved) observer.observe(loved);
+    if(fresh) observer.observe(fresh);
+  }
+
+  if(document.fonts && document.fonts.ready){
+    document.fonts.ready.then(updateAfterLayout);
+  }
+
+  document.querySelectorAll('#hero, #nl img, #side img').forEach(img => {
+    if(!img.complete) img.addEventListener('load', updateAfterLayout, {once:true});
+  });
+
+  updateAfterLayout();
+})();
+</script>
+
+
+<script>
+(function(){
+  const header = document.querySelector('body > header');
+  if(!header) return;
+
+  const spacer = document.createElement('div');
+  spacer.className = 'nav-flow-spacer';
+  spacer.setAttribute('aria-hidden','true');
+  header.parentNode.insertBefore(spacer, header);
+
+  let triggerY = 0;
+  let headerHeight = 0;
+  let ticking = false;
+
+  function measure(){
+    const wasFloating = header.classList.contains('is-floating');
+    if(wasFloating){
+      header.classList.remove('is-floating');
+      spacer.style.height = '0px';
+    }
+    headerHeight = header.offsetHeight;
+    triggerY = header.getBoundingClientRect().top + window.scrollY + headerHeight;
+    if(wasFloating){
+      header.classList.add('is-floating');
+      spacer.style.height = headerHeight + 'px';
+    }
+    update();
+  }
+
+  function update(){
+    const shouldFloat = window.scrollY > triggerY;
+    header.classList.toggle('is-floating', shouldFloat);
+    spacer.style.height = shouldFloat ? headerHeight + 'px' : '0px';
+  }
+
+  function onScroll(){
+    if(ticking) return;
+    ticking = true;
+    requestAnimationFrame(function(){
+      update();
+      ticking = false;
+    });
+  }
+
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', measure, {passive:true});
+  window.addEventListener('orientationchange', measure, {passive:true});
+  window.addEventListener('load', measure, {once:true});
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  measure();
+})();
+</script>
+
+</body></html>
