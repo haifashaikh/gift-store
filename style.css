@@ -325,3 +325,213 @@ section.duo .corp .btn{
   section.duo .corp,
   section.duo .corp *{scroll-behavior:auto;transition:none!important}
 }
+
+
+/* FIX 1: Compact luxury-brand logo marquee on mobile */
+@media (max-width:850px){
+  section.brands{
+    padding:34px 0 38px;
+    gap:12px;
+  }
+  section.brands .bi{
+    margin-bottom:12px;
+    padding-inline:18px;
+  }
+  section.brands .bi h2{
+    font-size:clamp(26px,5vw,34px);
+  }
+  section.brands .bi p{
+    font-size:12px;
+    line-height:1.5;
+  }
+  section.brands .bw{
+    width:100%;
+    margin-top:8px;
+    padding:0 10px;
+  }
+  section.brands .bt a{
+    width:132px;
+    height:48px;
+    margin-right:8px;
+    border-radius:12px;
+    padding:5px 10px;
+  }
+  section.brands .bt img{
+    width:88px;
+    height:34px;
+    max-width:100%;
+    object-fit:contain;
+  }
+}
+@media (max-width:480px){
+  section.brands{
+    padding:26px 0 30px;
+  }
+  section.brands .bi{
+    margin-bottom:8px;
+  }
+  section.brands .bt a{
+    width:112px;
+    height:42px;
+    margin-right:7px;
+    border-radius:10px;
+    padding:4px 8px;
+  }
+  section.brands .bt img{
+    width:76px;
+    height:30px;
+  }
+}
+
+/* FIX 2: Keep sticker pattern visible behind the hero-to-best-sellers
+   area on mobile, and end it exactly before the Fresh In section.
+   The end position is measured from the actual rendered layout by JS. */
+body::before{
+  position:absolute;
+  inset:0 auto auto 0;
+  width:100%;
+  height:var(--sticker-end, 1400px);
+  z-index:0;
+  pointer-events:none;
+}
+body > :not(script){
+  position:relative;
+  z-index:1;
+}
+#home.full,
+.ticker,
+#htabs,
+#loved{
+  background-color:transparent;
+}
+#home.full{
+  position:relative;
+  z-index:1;
+}
+@media(max-width:850px){
+  body::before{
+    opacity:.16;
+    background-size:255px 175px;
+  }
+  #loved{
+    background:transparent!important;
+  }
+}
+@media(max-width:480px){
+  body::before{opacity:.14}
+}
+
+
+/* Desktop: keep the sticker artwork within the hero/initial viewport.
+   Mobile and tablet retain the measured extension through the active tab. */
+@media (min-width:851px){
+  body::before{
+    height:100vh !important;
+  }
+}
+
+
+/* Final navigation behaviour: header scrolls naturally with the page.
+   Keep it positioned as a containing block for dropdown menus, but not sticky. */
+header{
+  position:relative !important;
+  top:auto !important;
+}
+
+
+/* FINAL OVERRIDE: navigation must scroll away with the document
+   on desktop, tablet and mobile — never sticky or fixed. */
+html body > header,
+body header,
+header{
+  position:static !important;
+  inset:auto !important;
+  top:auto !important;
+  bottom:auto !important;
+  transform:none !important;
+  translate:none !important;
+  z-index:21;
+}
+
+
+/* FLOATING NAVIGATION
+   Fixed overlay: remains visible while scrolling and does not reserve
+   space in the document layout. */
+html body > header,
+body header,
+header{
+  position:fixed !important;
+  top:calc(env(safe-area-inset-top, 0px) + 12px) !important;
+  left:50% !important;
+  right:auto !important;
+  bottom:auto !important;
+  width:min(1280px, 94%) !important;
+  margin:0 !important;
+  transform:translateX(-50%) !important;
+  translate:none !important;
+  z-index:1000 !important;
+}
+
+/* Keep the floating navigation compact and usable on phones. */
+@media(max-width:850px){
+  html body > header,
+  body header,
+  header{
+    top:calc(env(safe-area-inset-top, 0px) + 8px) !important;
+    width:calc(100% - 20px) !important;
+    max-width:calc(100% - 20px) !important;
+  }
+}
+
+
+/* NAV: normal-flow at page top, floating only after it scrolls past.
+   The spacer preserves layout so the header never covers the hero banner. */
+.nav-flow-spacer{
+  display:block;
+  height:0;
+  pointer-events:none;
+}
+html body > header,
+body header,
+header{
+  position:relative !important;
+  top:auto !important;
+  left:auto !important;
+  right:auto !important;
+  bottom:auto !important;
+  width:min(1280px,94%) !important;
+  margin:12px auto 0 !important;
+  transform:none !important;
+  translate:none !important;
+  z-index:1000 !important;
+}
+html body > header.is-floating,
+body header.is-floating,
+header.is-floating{
+  position:fixed !important;
+  top:calc(env(safe-area-inset-top,0px) + 12px) !important;
+  left:50% !important;
+  right:auto !important;
+  bottom:auto !important;
+  width:min(1280px,94%) !important;
+  margin:0 !important;
+  transform:translateX(-50%) !important;
+  translate:none !important;
+  z-index:1000 !important;
+}
+@media(max-width:850px){
+  html body > header,
+  body header,
+  header{
+    width:94% !important;
+    margin:12px auto 0 !important;
+  }
+  html body > header.is-floating,
+  body header.is-floating,
+  header.is-floating{
+    top:calc(env(safe-area-inset-top,0px) + 8px) !important;
+    width:calc(100% - 20px) !important;
+    max-width:calc(100% - 20px) !important;
+    margin:0 !important;
+  }
+}
