@@ -535,3 +535,15 @@ header.is-floating{
     margin:0 !important;
   }
 }
+
+
+/* MOBILE STICKER BACKGROUND: allow the pattern to show through
+   the New Arrivals panel just as it does behind Loved by Many.
+   The section's default white background was masking body::before. */
+@media (max-width:850px){
+  #new,
+  #new .head,
+  #new #nl{
+    background:transparent !important;
+  }
+}
