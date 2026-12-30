@@ -547,3 +547,221 @@ header.is-floating{
     background:transparent !important;
   }
 }
+
+/* No. 1 best seller: product photo above the text */
+#loved .banner.big.hg{display:flex;flex-direction:column;align-items:stretch;padding:0;background:#5a2414}
+#loved .banner.big.hg::after{content:none}
+.hg .shot{flex:1;min-height:320px;position:relative;background:#fff}
+.hg .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:20px}
+.hg .copy{padding:28px 6% 32px}
+.hg .copy h2{font-size:clamp(24px,2.4vw,34px)}
+#loved .big.hg .copy::before{font-size:72px}
+
+/* Best seller side cards with product photos */
+#side .row>.ph{position:relative;min-height:220px}
+#side .row>.ph:has(img){background:#fff}
+#side .row>.ph img{position:absolute;inset:0;padding:10px}
+
+/* All three best sellers share one card style */
+#loved .banner.big.hg{position:relative;background:#fff;color:var(--ink);border-radius:32px;box-shadow:0 14px 34px #1f2d4a1a}
+#loved .banner.big.hg::after{content:"1";position:absolute;inset:auto 18px -6px auto;background:none;font:700 96px/1 "Bricolage Grotesque",sans-serif;color:#5893cc2e;pointer-events:none}
+[dir=rtl] #loved .banner.big.hg::after{inset:auto auto -6px 18px}
+#loved .big.hg .copy::before{content:none}
+#loved .big.hg h2{color:var(--ink);font-size:clamp(20px,1.8vw,26px);line-height:1.2;margin:4px 0 8px}
+.hg .copy{padding:24px 32px 28px}
+.hg .copy small{display:block;margin-top:14px;color:var(--blue);text-transform:uppercase;font-size:8px;letter-spacing:.15em}
+.hg .copy p{color:var(--grey);margin-bottom:10px}
+.hg .copy .btn{margin-top:12px;padding:5px 16px}
+.hg .copy .btn,#side .row .btn{color:var(--ink)}
+[data-mode=dark] #loved .banner.big.hg{background:#1a221f}
+#side{grid-template-rows:1fr 1fr}
+#side .row{grid-template-columns:48% 1fr;overflow:hidden}
+@media(max-width:850px){#side{grid-template-rows:auto}}
+
+/* Cards 2 and 3: Add to cart sits in the bottom-left corner */
+#side .row>.card{opacity:1;translate:none;transition:none}
+#side .row .btn{position:absolute;inset-inline-start:24px;bottom:22px;z-index:1;margin:0}
+#side .row>.ph img{padding:10px 10px 64px}
+
+/* First category layout, with clean photos: soft panel, no grey fade */
+#cats .cat{background:#f3f5f4;isolation:isolate}
+#cats .cpic{position:absolute;inset:14px 14px 70px;mix-blend-mode:multiply}
+#cats .cpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#cats .cpic.full{inset:10px 10px 70px;mix-blend-mode:normal}
+#cats .cpic.full img{object-fit:cover;object-position:30% 65%;border-radius:16px}
+#cats .cat div{padding:0 18px 14px;background:none;color:var(--ink);text-align:start}
+#cats .cat small{color:var(--grey);font-size:11px;text-transform:none;letter-spacing:0;line-height:1.4}
+#cats .cat:first-child .cpic{inset:28px 28px 92px}
+#cats .cat:last-child .cpic{inset-block:12px;inset-inline:45% 24px}
+#cats .cat:last-child div{inset-inline:0 55%;bottom:50%;translate:0 50%;padding-inline:28px}
+#cats .cat:last-child small{display:block;font-size:13px}
+#cats .cat:last-child h3{font-size:30px}
+@media(max-width:850px){#cats .cpic,#cats .cpic.full,#cats .cat:first-child .cpic{inset:8px 8px 52px}#cats .cat div{padding:0 12px 10px}#cats .cat h3{font-size:15px}#cats .cat:first-child h3,#cats .cat:last-child h3{font-size:22px}#cats .cat:last-child .cpic{inset:8px;inset-inline-start:48%}#cats .cat:last-child div{padding-inline:14px}#cats .cat:last-child small{display:none}}
+
+/* No grey subcategory lines on category cards (kept in the page for the filter buttons) */
+#cats .cat small{display:none!important}
+#cats .cat:not(:first-child):not(:last-child) .cpic{bottom:74px}
+@media(max-width:850px){#cats .cat:not(:first-child):not(:last-child) .cpic{bottom:52px}}
+
+
+/* New Arrivals: coloured cards with a matching border, cut-out photos inside */
+#nl .card .pic{border:3px solid #5b95cc}
+#nl .card:nth-child(4n+2) .pic{border-color:#7cab3c}
+#nl .card:nth-child(4n+3) .pic{border-color:#e0788f}
+#nl .card:nth-child(4n) .pic{border-color:#dfa232}
+#nl .pic img{position:absolute;left:9%;top:72px;width:82%;height:calc(100% - 136px);object-fit:contain}
+#nl .pic::after{top:12px;width:46px;height:46px;margin-left:-23px;font-size:10px}
+#nl a.add{display:block;text-align:center;margin:0}
+@media(max-width:850px){#nl .pic img{top:52px;height:calc(100% - 106px)}#nl .pic::after{top:8px;width:38px;height:38px;margin-left:-19px}}
+
+/* New Arrivals: photo fills the whole arch and blends into the card colour */
+#nl .card .pic{border-width:1.5px;box-shadow:0 10px 22px #3f78b026}
+#nl .card:nth-child(4n+2) .pic{box-shadow:0 12px 26px #7cab3c26}
+#nl .card:nth-child(4n+3) .pic{box-shadow:0 12px 26px #e0788f26}
+#nl .card:nth-child(4n) .pic{box-shadow:0 12px 26px #dfa23226}
+#nl .pic img,#nl .pic:hover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+#nl .pic::after,#nl .pic .add{z-index:1}
+@media(max-width:850px){#nl .pic img{top:0;height:100%}}
+
+/* New Arrivals: transparent cut-outs sit whole on the card colour */
+#nl .pic img,#nl .pic:hover img{left:8%;top:68px;width:84%;height:calc(100% - 132px);object-fit:contain;mix-blend-mode:normal;filter:drop-shadow(0 12px 12px #1f2d4a40)}
+@media(max-width:850px){#nl .pic img,#nl .pic:hover img{top:52px;height:calc(100% - 106px)}}
+
+/* New Arrivals: white inside, colour only on the border */
+#nl .card .pic{background:#fff!important}
+#nl .pic::after{border:1px solid #8883}
+
+/* New Arrivals: full-width Add to cart button */
+#nl .pic .add{width:calc(100% - 20px);cursor:pointer}
+
+/* Keep tall product photos inside cart and search thumbnails */
+.line .ph,#res .ph,#bg .pic{position:relative;flex:none;overflow:hidden}
+.line .ph img,#res .ph img,#bg .pic img{position:absolute;inset:0}
+
+/* New Arrivals: room for the hover zoom and glow inside the scrolling row */
+#nl{padding:14px 16px 48px;margin-inline:-16px;scroll-padding-inline:16px}
+
+/* Shop by Budget: smaller product photos, clear of the Add to cart button */
+#bg .pic:has(img){background:#fff;border:1px solid #e6eaee}
+#bg .pic img{inset:28px 28px 72px;width:calc(100% - 56px)!important;height:calc(100% - 100px)!important;background:none!important}
+@media(max-width:850px){#bg .pic img{inset:12px 12px 56px;width:calc(100% - 24px)!important;height:calc(100% - 68px)!important}}
+
+/* New Arrivals: smaller product photos with more white space */
+#nl .pic img,#nl .pic:hover img{left:14%;top:76px;width:72%;height:calc(100% - 152px)}
+@media(max-width:850px){#nl .pic img,#nl .pic:hover img{left:16%;top:62px;width:68%;height:calc(100% - 128px)}}
+
+/* Same smaller white product cards in Budget, Category and Best Sellers */
+#bg .pic:has(img),#cvg .pic{background:#fff;border:1px solid #e6eaee}
+#bg .pic img,#cvg .pic img{position:absolute;inset:44px 44px 84px;width:calc(100% - 88px)!important;height:calc(100% - 128px)!important;object-fit:contain;background:none!important}
+.hg .shot img{padding:48px}
+#side .row>.ph img{padding:28px 28px 72px}
+@media(max-width:850px){#bg .pic img,#cvg .pic img{inset:20px 20px 60px;width:calc(100% - 40px)!important;height:calc(100% - 80px)!important}.hg .shot img{padding:32px}}
+
+/* Dark mode: keep Add to cart readable on the white photo panel */
+[data-mode=dark] #side .row .btn{color:#222624;border-color:#999!important}
+/* Added-to-cart pop-up */
+#toast{z-index:1100;border-radius:99px;box-shadow:0 10px 26px #0004;max-width:calc(100% - 110px)}
+
+/* Dark mode: solid dark Add to cart on the white product cards */
+:root[data-mode=dark] :is(#bg,#cvg,#nl) .add{background:#171e19;color:#fff}
+/* Added-to-cart notification */
+#toast.added{top:calc(env(safe-area-inset-top,0px) + 92px);bottom:auto;right:20px;left:auto;margin:0;display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 14px;width:min(360px,calc(100% - 32px));max-width:none;padding:14px;background:#fff;color:#222624;border:1px solid #e3e8e6;border-radius:16px;box-shadow:0 16px 40px #0d141c33;animation:toastin .25s ease-out}
+#toast.added .ph{grid-row:span 3;width:56px;height:56px;border-radius:10px;background:#fff;border:1px solid #eef1ef;position:relative;overflow:hidden}
+#toast.added .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#toast.added b{font-size:14px;display:flex;align-items:center;gap:8px}
+#toast.added b::before{content:"✓";display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#4f8a2b;color:#fff;font-size:11px}
+#toast.added span{font-size:13px;color:#6c716e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#toast.added button{justify-self:start;padding:0;font-size:13px;font-weight:700;color:#2f6399;text-decoration:underline;text-underline-offset:3px}
+#toast.added:empty{display:none}
+@keyframes toastin{from{opacity:0;transform:translateY(-8px)}}
+
+/* Cart, login and Gift Finder: always fixed to the screen, so phones don't get stuck */
+dialog:modal{position:fixed!important;overscroll-behavior:contain}
+#cd:modal{inset:0 0 0 auto;margin:0 0 0 auto;height:100%;height:100dvh;max-height:100dvh;overflow-y:auto}
+#ld:modal{inset:0;margin:0}
+#fd:modal{inset:0;margin:auto;height:fit-content;overflow-y:auto}
+
+/* No. 1 best seller: slightly bigger photo */
+#loved .hg .shot img{padding:20px}
+@media(max-width:850px){#loved .hg .shot img{padding:14px}}
+
+/* New Arrivals: blend photos into the card (no white box or shadow) */
+#nl .pic img,#nl .pic:hover img{mix-blend-mode:multiply;filter:brightness(1.04);box-shadow:none}
+
+/* Product page */
+body.pp>*:not(header,footer,dialog,#toast,#wa,#pp,script){display:none!important}
+#pp{width:min(1180px,90%);margin:28px auto 64px}#pp .crumb{font-size:12px;color:var(--grey);margin-bottom:18px}
+.pgrid{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:start}
+.pshot{border:1.5px solid #5b95cc;border-radius:220px 220px 28px 28px;background:#fff;height:560px;padding:80px 40px 40px;box-shadow:0 14px 34px #3f78b026}
+.pshot img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+#pp h1{font:700 clamp(26px,3vw,38px)/1.15 "Bricolage Grotesque",sans-serif;margin:6px 0 14px}
+#pp h2{font-size:24px;margin:48px 0 16px}.price{font-size:32px;font-weight:700}
+.pbox{background:var(--mist);border-radius:24px;padding:20px;margin:18px 0}
+.gopt{display:flex;gap:8px;margin:10px 0 16px}.gopt button{flex:1;padding:10px;border-radius:99px;border:1px solid #8886}
+.gopt [aria-pressed=true]{border-color:var(--blue);background:var(--blue);color:#fff}
+.buy{width:100%;padding:14px;border-radius:99px;font-weight:700;margin-top:8px;color:#fff;background:linear-gradient(100deg,#3f78b0,#5f9630)}
+.buy.alt{background:#222625}
+.perks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:12px;text-align:center}.perks div{border:1px solid #8883;border-radius:16px;padding:12px 6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.chips span{background:var(--mist);border-radius:99px;padding:6px 14px;font-size:13px}
+#pp details{border:1px solid #8883;border-radius:16px;padding:14px 18px;margin-bottom:8px}#pp summary{cursor:pointer;font-weight:700}
+.more{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.more a{text-align:center;font-weight:700;font-size:14px}
+.more span{display:block;height:220px;padding:20px;border:1px solid #e6eaee;border-radius:24px;background:#fff;margin-bottom:8px}.more img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+#nl .card,#side .row,.hg,#bg .card{cursor:pointer}
+@media(max-width:850px){.pgrid{grid-template-columns:1fr}.pshot{height:420px;padding:60px 20px 20px}.more{grid-template-columns:1fr 1fr}}
+#pp .perks div,#pp details{background:#fff}[data-mode=dark] :is(#pp .perks div,#pp details){background:#161d1a}
+#pp .perks{color:var(--ink);opacity:1}.pshot img,.more img{filter:brightness(1.04)}
+
+/* Product page: gift choice */
+.gf{border:0;padding:0;margin:22px 0 16px;min-width:0}.gf legend{font-weight:700;margin-bottom:10px}
+.gcards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gcards label{display:flex;align-items:center;gap:12px;padding:14px;border:1.5px solid #8884;border-radius:18px;cursor:pointer}
+.gcards input{position:absolute;opacity:0}.gcards .ic{flex:none;color:var(--grey)}.gcards span{flex:1;line-height:1.35}.gcards small{display:block;color:var(--grey);font-size:12px}
+.gcards i{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid #8886}
+.gcards label:has(:checked){border-color:#3f78b0;background:#3f78b00f}.gcards :checked~.ic{color:#3f78b0}.gcards :checked~i{border:5px solid #3f78b0}
+.gcards label:has(:focus-visible){outline:2px solid #3f78b0;outline-offset:2px}
+.gmore{display:none;margin-top:10px}.gf:has([value=gift]:checked) .gmore{display:block}
+.gmore input:not([type=checkbox]),.gmore textarea{display:block;width:100%;margin-bottom:8px;padding:12px 16px;border:1px solid #8886;border-radius:14px;background:none;color:var(--ink);font:inherit}
+.gmore label{display:flex;gap:8px;align-items:center;font-size:13px}
+.buys{display:grid;grid-template-columns:1.5fr 1fr;gap:10px;margin-bottom:16px}.buys .buy{margin:0}
+@media(max-width:420px){.gcards,.buys{grid-template-columns:1fr}}
+.gmore input[type=checkbox]{width:16px;height:16px;flex:none;margin:0;padding:0;accent-color:#3f78b0}
+#pp .back{display:inline-flex;align-items:center;padding:8px 20px;margin-bottom:12px;border:1px solid #8886;border-radius:99px;font-weight:700;font-size:13px;color:var(--ink);cursor:pointer}#pp .back:hover{border-color:#3f78b0;color:#3f78b0}
+/* Product page: stickers run the full page height */
+body.pp{position:relative}
+#pp .gcards label{background:#fff}#pp .gcards label:has(:checked){background:#f2f6fa}
+[data-mode=dark] #pp .gcards label{background:#161d1a}
+body.pp::before{height:100%!important;mask-image:none!important;-webkit-mask-image:none!important}
+body.pp::before{opacity:.09!important}
+/* Added-to-cart popup: small close button */
+#toast.added{padding-top:28px!important}
+#toast.added .tx{position:absolute;top:6px;inset-inline-end:8px;width:24px;height:24px;min-width:0;margin:0;padding:0;display:grid;place-items:center;border:0;border-radius:50%;background:#8883;color:inherit;font-size:11px;line-height:1;box-shadow:none;cursor:pointer}
+#toast.added .tx{text-decoration:none!important;border-bottom:0!important}
+/* Cart icon with count badge */
+header .bag{position:relative;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;transition:background .2s}
+header .bag:hover,header .bag:has(sup:not(:empty)){background:#3f78b014}
+header .bag sup{position:absolute;top:0;inset-inline-end:-2px;box-sizing:border-box;min-width:18px;height:18px;margin:0;padding:0 5px;display:grid;place-items:center;border-radius:99px;border:2px solid #fff;background:linear-gradient(135deg,#3f78b0,#5f9630);color:#fff;font:700 10px/1 "DM Sans",sans-serif;vertical-align:baseline}
+header .bag sup:empty{display:none}[data-mode=dark] header .bag sup{border-color:#111614}
+/* Responsive: phones and tablets */
+@media(max-width:850px){
+header nav{font-size:11px!important;gap:4px 14px!important}header nav>a,header nav summary,header #gf{font-size:11px!important;padding-block:7px}
+header #gf{padding-inline:12px!important}
+input,select,textarea{font-size:16px!important}
+}
+@media(max-width:600px){
+header{height:auto!important;border-radius:28px!important;padding:8px 14px!important}
+#htabs{display:flex;flex-wrap:nowrap!important;justify-content:center;gap:8px;padding-inline:12px}#htabs button{flex:1;padding:12px 8px!important;font-size:14px!important;white-space:nowrap}
+#side .row{display:grid!important;grid-template-columns:42% minmax(0,1fr)!important;min-height:200px}
+#side .row>.ph{position:relative;width:auto!important;height:auto!important;min-height:200px}#side .row>.ph img{padding:12px!important}
+#side .row>.card{padding:16px 14px!important;min-width:0}#side .row>.card h3{font-size:15px!important;line-height:1.3}
+#side .row>.card .btn{position:static!important;margin-top:10px}
+#side .row::after{font-size:56px!important}
+#wa{width:46px!important;height:46px!important;right:12px!important;bottom:12px!important}#wa svg{width:24px;height:24px}
+#toast.added{left:12px!important;right:12px!important;width:auto!important;max-width:none!important}
+}
+@media(max-width:380px){header nav{gap:4px 8px!important}.icons{gap:2px!important}header .logo{max-width:100px}}
+@media(max-width:600px){
+#nl .card .pic{height:250px!important;aspect-ratio:auto!important}
+#nl .pic img,#nl .pic:hover img{left:5%!important;top:58px!important;width:90%!important;height:calc(100% - 118px)!important}
+#nl .pic::after{top:10px!important;width:38px!important;height:38px!important;margin-left:-19px!important;font-size:9px!important}
+#nl .card h3,#bg .card h3{font-size:13px!important;line-height:1.35}
+}
