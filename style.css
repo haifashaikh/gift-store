@@ -766,30 +766,13 @@ header{height:auto!important;border-radius:28px!important;padding:8px 14px!impor
 #nl .card h3,#bg .card h3{font-size:13px!important;line-height:1.35}
 }
 
-/* Phones: every product photo gets the same square frame */
-@media(max-width:600px){
- /* Category and budget grids */
- html #cvg .card,html #bg .card{display:flex;flex-direction:column;min-width:0}
- html #cvg .card .pic,html #bg .card .pic{aspect-ratio:4/5;height:auto;min-height:0;border-radius:16px;background:#fff;border:1px solid #e6eaee}
- html #cvg .pic img,html #bg .pic img{position:absolute;inset:8px 8px 56px;width:calc(100% - 16px)!important;height:calc(100% - 64px)!important;object-fit:contain}
- html #cvg .pic .add,html #bg .pic .add{inset:auto 8px 8px;width:auto}
- html #cvg .card h3,html #bg .card h3{font-size:14px;line-height:1.35;min-height:4.05em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
- /* No. 1 best seller */
- html #loved .hg .shot{flex:none;min-height:0;aspect-ratio:1}
- html #loved .hg .shot img{padding:12px}
- /* No. 2 and 3: side by side, photo on top */
- html #loved #side{grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:10px}
- html #loved #side .row{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto 1fr;min-height:0;border-radius:16px}
- html #loved #side .row>.ph{aspect-ratio:1;min-height:0!important}
- html #loved #side .row>.ph img{padding:8px!important}
- html #loved #side .row>.card{display:flex;flex-direction:column;align-items:flex-start;padding:10px 12px 14px!important}
- html #loved #side .row>.card h3{font-size:13px!important}
- html #loved #side .row>.card .btn{margin-top:auto;padding:6px 10px}
- html #loved #side .row>.card br{display:none}
- html #loved #side .row>.card b{margin-bottom:10px}
- html #loved #side .row::after{display:none}
- /* Product page */
- html .pshot{height:auto;aspect-ratio:1;padding:16px;border-radius:24px}
- html .more span{height:auto;aspect-ratio:1;padding:8px;border-radius:16px}
+/* Phones only: New Arrivals photos sit like Shop by Budget; smaller photo card on the product page */
+@media(max-width:850px){
+ html #nl .card:nth-child(n){margin-top:0}
+ html #nl .card .pic{border-radius:16px;aspect-ratio:4/5;box-shadow:none}
+ html #nl .pic img,html #nl .pic:hover img{position:absolute;inset:20px 20px 60px;width:calc(100% - 40px)!important;height:calc(100% - 80px)!important;object-fit:contain;filter:none}
+ html #nl .pic::after{top:8px;left:auto;right:8px;margin:0;width:32px;height:32px;font-size:8px;box-shadow:none}
+ html .pshot{width:260px;max-width:100%;height:260px;margin-inline:auto;padding:16px;border:1px solid #e6eaee;border-radius:20px;box-shadow:none}
 }
-@media(max-width:600px){html #loved #side .row{align-content:start;align-items:stretch}html #loved #side .row>.card{justify-content:flex-start;height:100%;align-self:stretch}}
+@media(max-width:850px){html #nl .card .pic{display:block;aspect-ratio:auto;height:0!important;min-height:0!important;padding:0 0 125%!important}}
+@media(max-width:850px){html #nl .card .pic img{top:14px!important;left:20px!important;right:20px!important;bottom:60px!important;height:calc(100% - 74px)!important;width:calc(100% - 40px)!important}}
