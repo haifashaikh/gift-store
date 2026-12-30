@@ -765,3 +765,22 @@ header{height:auto!important;border-radius:28px!important;padding:8px 14px!impor
 #nl .pic::after{top:10px!important;width:38px!important;height:38px!important;margin-left:-19px!important;font-size:9px!important}
 #nl .card h3,#bg .card h3{font-size:13px!important;line-height:1.35}
 }
+/* Photos blend fully into their white cards */
+#nl .pic img,#nl .pic:hover img,#bg .pic img,#cvg .pic img,#pp .pshot img,#pp .more img{mix-blend-mode:multiply!important;filter:brightness(1.07) contrast(1.03)!important;box-shadow:none!important}
+/* View all / Show less button */
+#va{display:inline-flex!important;align-items:center;justify-content:center;height:40px;padding:0 22px!important;border:1.5px solid #3f78b0!important;border-radius:99px!important;background:none;color:#3f78b0;font-weight:700}
+#va:hover,#va:active{background:linear-gradient(100deg,#3f78b0,#5f9630);color:#fff}
+[data-mode=dark] #va{color:#9cc6ee;border-color:#9cc6ee!important}[data-mode=dark] #va:hover{color:#fff}
+/* Dark mode: category cards stay light, so their names are dark */
+[data-mode=dark] #cats .cat h3{color:#222625!important}
+/* Phones: larger photos and a compact cart popup */
+@media(max-width:600px){
+#bg .pic img,#cvg .pic img{inset:8px 8px 52px!important;width:calc(100% - 16px)!important;height:calc(100% - 60px)!important}
+#toast.added{top:auto!important;bottom:68px!important;left:16px!important;right:16px!important;padding:8px 40px 8px 8px!important;min-height:0!important;border-radius:16px!important}
+#toast.added .ph{width:40px!important;height:40px!important}
+#toast.added>span{display:none!important}
+#toast.added b{font-size:13px!important;margin:0!important}
+#toast.added button:not(.tx){font-size:12px!important;margin:0!important;padding:2px 0!important}
+#toast.added .tx{top:50%!important;translate:0 -50%}
+}
+#side .row>.ph img,.hg .shot img{filter:brightness(1.07) contrast(1.03)}
