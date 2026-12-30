@@ -612,7 +612,6 @@ header.is-floating{
 #nl .pic img{position:absolute;left:9%;top:72px;width:82%;height:calc(100% - 136px);object-fit:contain}
 #nl .pic::after{top:12px;width:46px;height:46px;margin-left:-23px;font-size:10px}
 #nl a.add{display:block;text-align:center;margin:0}
-@media(max-width:850px){#nl .pic img{top:52px;height:calc(100% - 106px)}#nl .pic::after{top:8px;width:38px;height:38px;margin-left:-19px}}
 
 /* New Arrivals: photo fills the whole arch and blends into the card colour */
 #nl .card .pic{border-width:1.5px;box-shadow:0 10px 22px #3f78b026}
@@ -621,11 +620,9 @@ header.is-floating{
 #nl .card:nth-child(4n) .pic{box-shadow:0 12px 26px #dfa23226}
 #nl .pic img,#nl .pic:hover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
 #nl .pic::after,#nl .pic .add{z-index:1}
-@media(max-width:850px){#nl .pic img{top:0;height:100%}}
 
 /* New Arrivals: transparent cut-outs sit whole on the card colour */
 #nl .pic img,#nl .pic:hover img{left:8%;top:68px;width:84%;height:calc(100% - 132px);object-fit:contain;mix-blend-mode:normal;filter:drop-shadow(0 12px 12px #1f2d4a40)}
-@media(max-width:850px){#nl .pic img,#nl .pic:hover img{top:52px;height:calc(100% - 106px)}}
 
 /* New Arrivals: white inside, colour only on the border */
 #nl .card .pic{background:#fff!important}
@@ -648,7 +645,6 @@ header.is-floating{
 
 /* New Arrivals: smaller product photos with more white space */
 #nl .pic img,#nl .pic:hover img{left:14%;top:76px;width:72%;height:calc(100% - 152px)}
-@media(max-width:850px){#nl .pic img,#nl .pic:hover img{left:16%;top:62px;width:68%;height:calc(100% - 128px)}}
 
 /* Same smaller white product cards in Budget, Category and Best Sellers */
 #bg .pic:has(img),#cvg .pic{background:#fff;border:1px solid #e6eaee}
@@ -707,7 +703,7 @@ body.pp>*:not(header,footer,dialog,#toast,#wa,#pp,script){display:none!important
 .more{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.more a{text-align:center;font-weight:700;font-size:14px}
 .more span{display:block;height:220px;padding:20px;border:1px solid #e6eaee;border-radius:24px;background:#fff;margin-bottom:8px}.more img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
 #nl .card,#side .row,.hg,#bg .card{cursor:pointer}
-@media(max-width:850px){.pgrid{grid-template-columns:1fr}.pshot{height:420px;padding:60px 20px 20px}.more{grid-template-columns:1fr 1fr}}
+@media(max-width:850px){.pgrid{grid-template-columns:1fr}.more{grid-template-columns:1fr 1fr}}
 #pp .perks div,#pp details{background:#fff}[data-mode=dark] :is(#pp .perks div,#pp details){background:#161d1a}
 #pp .perks{color:var(--ink);opacity:1}.pshot img,.more img{filter:brightness(1.04)}
 
@@ -760,19 +756,20 @@ header{height:auto!important;border-radius:28px!important;padding:8px 14px!impor
 }
 @media(max-width:380px){header nav{gap:4px 8px!important}.icons{gap:2px!important}header .logo{max-width:100px}}
 @media(max-width:600px){
-#nl .card .pic{height:250px!important;aspect-ratio:auto!important}
-#nl .pic img,#nl .pic:hover img{left:5%!important;top:58px!important;width:90%!important;height:calc(100% - 118px)!important}
-#nl .pic::after{top:10px!important;width:38px!important;height:38px!important;margin-left:-19px!important;font-size:9px!important}
 #nl .card h3,#bg .card h3{font-size:13px!important;line-height:1.35}
 }
 
-/* Phones only: New Arrivals photos sit like Shop by Budget; smaller photo card on the product page */
+
+
+/* Phones: New Arrivals keeps the desktop arches, only scaled down */
 @media(max-width:850px){
- html #nl .card:nth-child(n){margin-top:0}
- html #nl .card .pic{border-radius:16px;aspect-ratio:4/5;box-shadow:none}
- html #nl .pic img,html #nl .pic:hover img{position:absolute;inset:20px 20px 60px;width:calc(100% - 40px)!important;height:calc(100% - 80px)!important;object-fit:contain;filter:none}
- html #nl .pic::after{top:8px;left:auto;right:8px;margin:0;width:32px;height:32px;font-size:8px;box-shadow:none}
- html .pshot{width:260px;max-width:100%;height:260px;margin-inline:auto;padding:16px;border:1px solid #e6eaee;border-radius:20px;box-shadow:none}
+#nl .card .pic{aspect-ratio:3/4;min-height:0;height:auto}
+#nl .pic img,#nl .pic:hover img{left:6%;top:44px;width:88%;height:calc(100% - 94px)}
+#nl .pic::after{top:8px;width:32px;height:32px;margin-left:-16px;font-size:8px}
+#nl .pic .add{left:7px;right:7px;bottom:7px;width:auto;padding-inline:4px}
 }
-@media(max-width:850px){html #nl .card .pic{display:block;aspect-ratio:auto;height:0!important;min-height:0!important;padding:0 0 125%!important}}
-@media(max-width:850px){html #nl .card .pic img{top:14px!important;left:20px!important;right:20px!important;bottom:60px!important;height:calc(100% - 74px)!important;width:calc(100% - 40px)!important}}
+
+/* Product page: whole photo inside one white arch */
+#pp .pshot{box-sizing:border-box;width:100%;max-width:480px;height:auto;aspect-ratio:4/5;justify-self:center;margin:0 auto;padding:0;position:relative;overflow:hidden;background:#fff;border:1.5px solid #5b95cc;border-radius:999px 999px 28px 28px;box-shadow:0 14px 34px #3f78b026}
+#pp .pshot img{position:absolute;left:12%;top:17%;width:76%;height:74%;object-fit:contain;mix-blend-mode:multiply;filter:brightness(1.07) contrast(1.03)}
+@media(max-width:850px){#pp .pshot{max-width:340px}}
