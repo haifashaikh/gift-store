@@ -829,3 +829,20 @@ html body #nl .card .pic img,html body #nl .card .pic:hover img{mix-blend-mode:n
 /* Keep the + button beside the price: hover/tap effects on the card or photo would pull it onto the image */
 :root :is(#bg,#cvg) .card,:root :is(#bg,#cvg) .card:hover,:root :is(#bg,#cvg) .card .pic,:root :is(#bg,#cvg) .card:hover .pic,:root :is(#bg,#cvg) .card .pic:hover{transform:none!important;translate:none!important;scale:none!important;rotate:none!important;filter:none!important;perspective:none!important;will-change:auto!important;contain:none!important}
 :root :is(#bg,#cvg) .card.rv:not(.in){translate:none!important}
+
+/* MOBILE — NEW ARRIVALS LARGER PRODUCT IMAGES */
+
+@media (max-width: 850px) {
+    html body #nl .card .pic img,
+    html body #nl .card .pic:hover img {
+        position: absolute !important;
+        left: 0 !important;
+        top: 46px !important;
+        width: 100% !important;
+        height: calc(100% - 98px) !important;
+        object-fit: contain !important;
+        object-position: center !important;
+        mix-blend-mode: multiply !important;
+        background: transparent !important;
+    }
+}
