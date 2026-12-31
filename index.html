@@ -3,7 +3,7 @@
 <title>Abreez Gift</title>
 <meta name="claude:search" content="Home page for Abreez Gift, a curated gift shop. It has a hero, category carousel, featured products, best sellers and footer, with placeholder images.">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Gelasio:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet"></head><body>
+<link rel="stylesheet" href="style.css?v=11"><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap" rel="stylesheet"><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet"></head><body>
 <div class="bar caps">Complimentary gift wrapping on every order</div>
 <header><img class="logo lm" alt="Abreez Gift" src="images/img-01.svg"><img class="logo dm" alt="Abreez Gift" src="images/img-02.svg"><nav><a href="#home">Home</a><details id="dd"><summary>Categories ▾</summary><div onclick="if(event.target.closest('a'))this.parentNode.open=false"><a class="hot" href="#side">Best Sellers</a><a href="#cats">Gifts &amp; Giveaways</a><a href="#cats">Luxury Brands</a><details name="cg"><summary>Heritage &amp; Islamic</summary><a href="#cats">Saudi Heritage Gifts</a><a href="#cats">Islamic Souvenirs</a></details><details name="cg"><summary>Office, Tech &amp; Travel</summary><a href="#cats">Office &amp; Stationery</a><a href="#cats">Electronics</a><a href="#cats">Bags &amp; Travel</a></details><details name="cg"><summary>Home &amp; Living</summary><a href="#cats">Home Decor</a><a href="#cats">Drinkware</a><a href="#cats">Fragrances</a></details><details name="cg"><summary>Occasions</summary><a href="#cats">Start 2027 Organised</a><a href="#cats">National Day</a><a href="#cats">Hajj &amp; Umrah Essentials</a></details></div></details><a href="#contact">Contact us</a><button id="gf" class="btn">Gift Finder</button></nav><div class="icons"><button id="sb" aria-label="Search"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button><span class="bag"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-label="Cart" role="img"><path d="M5 8h14l-1 13H6zM9 10V7a3 3 0 0 1 6 0v3"/></svg><sup id="count"></sup></span><button id="lb" aria-label="Log in"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-9 15-9 16 0"/></svg></button><button id="lang" aria-label="Arabic / English">AR</button><button id="mode" aria-label="Switch dark or light mode"><svg class="ic moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.500 4a7 7 0 0 0 10.500 10.500z"/></svg><svg class="ic sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500 19 19M5 19l1.500-1.500M17.500 6.500 19 5"/></svg></button></div><div id="sbox" hidden><button id="sx" aria-label="Close search">✕ Close</button><input id="q" type="search" placeholder="Search gifts" aria-label="Search gifts"><div id="chips"><small>Popular right now</small><a href="https://abreezstore.com/en/2027-planners-corporate-gifts/c1293726792" target="_blank">2027 Planners</a><a href="https://abreezstore.com/en/corporate-gifts/c63228324" target="_blank">Corporate Gifts</a><a href="https://abreezstore.com/en/incense-burners/c1123922667" target="_blank">Incense Burners</a><a href="https://abreezstore.com/en/gift-sets/c147829895" target="_blank">Gift Sets</a><a href="https://abreezstore.com/en/insulated-bottles/c1707217261" target="_blank">Insulated Bottles</a><a href="https://abreezstore.com/en/power-banks/c832605720" target="_blank">Power Banks</a></div><div id="res"></div><p id="none" hidden>No products found. Try another word.</p></div></header>
 <section id="home" class="full"><a href="#shop"><img id="hero" alt="Start the Year with a Gift" src="images/img-03.jpg"></a></section>
@@ -176,7 +176,32 @@ g.innerHTML=x.map(p=>`<div class="card"><div class="pic ph">${pic(p[0])}<button 
 $('cvg').onclick=e=>{const k=e.target.dataset.n;if(k)add(k)};
 document.addEventListener('click',e=>{if(e.target.closest('#dd a,.cat,#cvs button'))fill()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.closest('.cat'))fill()});
-}</script></body></html>
+}</script><script>
+/* Extend each product photo's own background colour across its card */
+(()=>{
+const Q='#nl .card .pic,#bg .card .pic,#cvg .card .pic,#pp .pshot,#pp .more a>span,#loved .shot,#side .row .ph';
+function paint(img){
+  const box=img.closest&&img.closest(Q); if(!box||!img.naturalWidth) return;
+  try{
+    const c=document.createElement("canvas"),N=96; c.width=c.height=N;
+    const x=c.getContext('2d',{willReadFrequently:true}); x.imageSmoothingEnabled=false; x.drawImage(img,0,0,N,N);
+    const d=x.getImageData(0,0,N,N).data,px=[];
+    for(let i=0;i<N;i++) for(const [a,b] of [[i,3],[i,N-4],[3,i],[N-4,i]]){const k=(b*N+a)*4; if(d[k+3]>250) px.push([d[k],d[k+1],d[k+2]]);}
+    if(px.length<N) return;
+    const m=[0,1,2].map(j=>px.map(p=>p[j]).sort((a,b)=>a-b)[px.length>>1]);
+    /* skip busy or lifestyle photos, where one colour would not match */
+    if(px.filter(p=>p.every((v,j)=>Math.abs(v-m[j])<14)).length<px.length*.7) return;
+    box.style.setProperty('background','rgb('+m+')','important');
+    for(const [k,v] of [['background','transparent'],['filter','none'],['mix-blend-mode','normal']]) img.style.setProperty(k,v,'important');
+  }catch(e){}
+}
+document.addEventListener('load',e=>{if(e.target.tagName==='IMG')paint(e.target)},true);
+const all=()=>document.querySelectorAll('img').forEach(i=>i.complete&&paint(i));
+new MutationObserver(all).observe(document.body,{childList:true,subtree:true});
+all();
+})();
+</script>
+</body></html>
 <script>{
 let lastY=0;const box=document.createElement('main');box.id='pp';box.hidden=true;document.querySelector('footer').before(box);
 const src=n=>'images/'+PH[n]+(PH[n].includes('.')?'':'.jpg');
