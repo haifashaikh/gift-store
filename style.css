@@ -773,3 +773,24 @@ header{height:auto!important;border-radius:28px!important;padding:8px 14px!impor
 #pp .pshot{box-sizing:border-box;width:100%;max-width:480px;height:auto;aspect-ratio:4/5;justify-self:center;margin:0 auto;padding:0;position:relative;overflow:hidden;background:#fff;border:1.5px solid #5b95cc;border-radius:999px 999px 28px 28px;box-shadow:0 14px 34px #3f78b026}
 #pp .pshot img{position:absolute;left:12%;top:17%;width:76%;height:74%;object-fit:contain;mix-blend-mode:multiply;filter:brightness(1.07) contrast(1.03)}
 @media(max-width:850px){#pp .pshot{max-width:340px}}
+
+/* All cards white (light mode), with a thin border so they stay visible on the white page */
+:root:not([data-mode=dark]) :is(#cats .cat,.fc,.pk,section.duo .pers,section.duo .corp,#pp .pbox){background:#fff;border:1px solid #e6eaee;box-shadow:0 10px 24px #1f2d4a12}
+:root:not([data-mode=dark]) .fc{border-width:2px}
+:root:not([data-mode=dark]) .fc:has(:checked){border-color:var(--blue);box-shadow:0 16px 34px #5893cc40}
+:root:not([data-mode=dark]) section.duo .corp{color:var(--ink)}
+:root:not([data-mode=dark]) .corp em{color:#4a7d2a}
+:root:not([data-mode=dark]) .corp li{background:var(--mist)}
+:root:not([data-mode=dark]) .corp .btn{background:#222624;color:#fff}
+:root:not([data-mode=dark]) section.duo .corp :is(p,h2,.eye){color:var(--ink)!important}
+
+/* Dark mode: cards stay white too, so photo backgrounds merge into them */
+:root[data-mode=dark] :is(#loved .banner.big.hg,#side .row,#cats .cat,.fc,.pk,section.duo .pers,section.duo .corp,#bg .pic,#cvg .pic,#nl .card .pic,#pp .pshot,#pp .more span){--ink:#222624;--grey:#6c716e;--mist:#f4f8f6;background:#fff!important;color:var(--ink);border-color:#e6eaee}
+:root[data-mode=dark] :is(#side .row,.hg) :is(.ph,.shot,.card){background:#fff!important;color:#222624}
+:root[data-mode=dark] :is(#loved .banner.big.hg,#side .row,#cats .cat,.fc,.pk,section.duo .pers,section.duo .corp) :is(h2,h3,.eye,.price){color:#222624!important}
+:root[data-mode=dark] :is(#loved .banner.big.hg,#side .row,section.duo .pers) .btn{color:#222624;border-color:#999!important}
+:root[data-mode=dark] section.duo .corp em{color:#4a7d2a}
+:root[data-mode=dark] section.duo .corp li{background:#f4f8f6}
+:root[data-mode=dark] section.duo .corp .btn{background:#222624;color:#fff}
+#nl .card .pic,#nl .card:hover .pic,#nl .pic::before{background-color:#fff!important;background-image:none!important}
+#nl .pic img{background:transparent!important}
