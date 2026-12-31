@@ -785,7 +785,7 @@ header{height:auto!important;border-radius:28px!important;padding:8px 14px!impor
 :root:not([data-mode=dark]) section.duo .corp :is(p,h2,.eye){color:var(--ink)!important}
 
 /* Dark mode: cards stay white too, so photo backgrounds merge into them */
-:root[data-mode=dark] :is(#loved .banner.big.hg,#side .row,#cats .cat,.fc,.pk,section.duo .pers,section.duo .corp,#bg .pic,#cvg .pic,#nl .card .pic,#pp .pshot,#pp .more span){--ink:#222624;--grey:#6c716e;--mist:#f4f8f6;background:#fff!important;color:var(--ink);border-color:#e6eaee}
+:root[data-mode=dark] :is(#loved .banner.big.hg,#side .row,#cats .cat,.fc,.pk,section.duo .pers,section.duo .corp,#bg .pic,#cvg .pic,#pp .pshot,#pp .more span){--ink:#222624;--grey:#6c716e;--mist:#f4f8f6;background:#fff!important;color:var(--ink);border-color:#e6eaee}
 :root[data-mode=dark] :is(#side .row,.hg) :is(.ph,.shot,.card){background:#fff!important;color:#222624}
 :root[data-mode=dark] :is(#loved .banner.big.hg,#side .row,#cats .cat,.fc,.pk,section.duo .pers,section.duo .corp) :is(h2,h3,.eye,.price){color:#222624!important}
 :root[data-mode=dark] :is(#loved .banner.big.hg,#side .row,section.duo .pers) .btn{color:#222624;border-color:#999!important}
@@ -794,3 +794,38 @@ header{height:auto!important;border-radius:28px!important;padding:8px 14px!impor
 :root[data-mode=dark] section.duo .corp .btn{background:#222624;color:#fff}
 #nl .card .pic,#nl .card:hover .pic,#nl .pic::before{background-color:#fff!important;background-image:none!important}
 #nl .pic img{background:transparent!important}
+
+html body #nl .card .pic img,html body #nl .card .pic:hover img{mix-blend-mode:normal!important;filter:brightness(1.08)!important}
+
+/* Product cards except New Arrivals: minimal style */
+:root #bg .card,:root #cvg .card{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:none;border:0;box-shadow:none;padding:0 0 4px}
+:root #bg .card .pic,:root #cvg .card .pic{position:static!important;box-sizing:border-box;width:100%;height:auto!important;min-height:0!important;aspect-ratio:1!important;padding:10px;overflow:visible!important;background:#fff!important;border:0!important;border-bottom:2px solid #222624!important;border-radius:0!important;box-shadow:none!important}
+:root #bg .card .pic img,:root #cvg .card .pic img{position:static!important;display:block;width:100%!important;height:100%!important;padding:0!important;object-fit:contain!important;filter:brightness(1.08)!important}
+:root #bg .card h3,:root #cvg .card h3{margin:4px 0;font-size:15px;line-height:1.35;text-align:left}
+:root #bg .card small,:root #cvg .card small{margin-top:10px}
+:root #bg .card>b,:root #cvg .card>b{margin-top:auto;line-height:38px;padding-right:46px}
+:root #bg .card .add,:root #cvg .card .add{position:absolute!important;inset:auto 0 4px auto!important;width:38px!important;height:38px!important;min-width:0!important;margin:0;padding:0!important;border-radius:50%!important;font-size:0!important;opacity:1!important;transform:none!important;background:#222624;color:#fff;border:0}
+:root #bg .card .add::after,:root #cvg .card .add::after{content:"+";font:400 24px/38px sans-serif}
+:root[data-mode=dark] :is(#bg,#cvg) .card .add{background:#fff;color:#222624}
+:root[dir=rtl] :is(#bg,#cvg) .card{align-items:flex-start;text-align:right}
+:root[dir=rtl] :is(#bg,#cvg) .card h3{text-align:right}
+:root[dir=rtl] :is(#bg,#cvg) .card .add{inset:auto auto 4px 0!important}
+:root[dir=rtl] :is(#bg,#cvg) .card>b{padding:0 0 0 46px}
+:root #loved .hg img,:root #side .row img{object-fit:contain!important;filter:brightness(1.08)}
+:root #pp .more a{text-align:left}
+:root[dir=rtl] #pp .more a{text-align:right}
+:root #pp .more a>span{box-sizing:border-box;display:block;aspect-ratio:1;height:auto!important;padding:10px;background:#fff!important;border:0!important;border-bottom:2px solid #222624!important;border-radius:0!important;box-shadow:none!important}
+:root #pp .more a>span img{width:100%!important;height:100%!important;padding:0!important;object-fit:contain!important;filter:brightness(1.08)!important}
+
+/* Product page: minimal style, matching the cards */
+:root #pp .pshot{aspect-ratio:1;border:0!important;border-bottom:2px solid #222624!important;border-radius:0!important;box-shadow:none!important;background:#fff!important}
+:root #pp .pshot img{left:8%;top:8%;width:84%;height:84%;filter:brightness(1.08)!important}
+:root #pp :is(.pbox,.perks>*,.pperks>*,details,.gift label,label:has(input[type=radio])){background:transparent!important;border:0!important;border-bottom:1px solid #d9dee2!important;border-radius:0!important;box-shadow:none!important}
+:root #pp label:has(input:checked){border-bottom:2px solid var(--ink)!important}
+
+/* Keep the + button beside the price: a moving photo box would pull it onto the image on hover or tap */
+:root :is(#bg,#cvg) .card .pic,:root :is(#bg,#cvg) .card:is(:hover,:focus-within,:active) .pic,:root :is(#bg,#cvg) .card .pic:is(:hover,:active){transform:none!important;translate:none!important;scale:none!important;rotate:none!important;filter:none!important;perspective:none!important;will-change:auto!important;contain:none!important;animation:none!important}
+
+/* Keep the + button beside the price: hover/tap effects on the card or photo would pull it onto the image */
+:root :is(#bg,#cvg) .card,:root :is(#bg,#cvg) .card:hover,:root :is(#bg,#cvg) .card .pic,:root :is(#bg,#cvg) .card:hover .pic,:root :is(#bg,#cvg) .card .pic:hover{transform:none!important;translate:none!important;scale:none!important;rotate:none!important;filter:none!important;perspective:none!important;will-change:auto!important;contain:none!important}
+:root :is(#bg,#cvg) .card.rv:not(.in){translate:none!important}
